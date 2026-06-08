@@ -1,0 +1,62 @@
+[
+  {
+    "rank": 1,
+    "uid": "2c51ac923dad4655b5d939cb47c50a09",
+    "name": "Red Brick Set 01",
+    "score": 93.07,
+    "n_faces": 5184,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-078/2c51ac923dad4655b5d939cb47c50a09.glb",
+    "thumbnail": "construction_sim/assets/review/brick/05_2c51ac92.png"
+  },
+  {
+    "rank": 2,
+    "uid": "3664f42ab5d346bca1a7fb7c7ebad895",
+    "name": "British Post Box and brick surround",
+    "score": 88.47,
+    "n_faces": 8368,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-033/3664f42ab5d346bca1a7fb7c7ebad895.glb",
+    "thumbnail": "construction_sim/assets/review/brick/03_3664f42a.png"
+  },
+  {
+    "rank": 3,
+    "uid": "d1f41235021843f2a6e9acc9393d0b41",
+    "name": "Small Red Brick Pile",
+    "score": 81.01,
+    "n_faces": 4999,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-081/d1f41235021843f2a6e9acc9393d0b41.glb",
+    "thumbnail": "construction_sim/assets/review/brick/06_d1f41235.png"
+  },
+  {
+    "rank": 4,
+    "uid": "9fb932141ba94f2db65ca63690255714",
+    "name": "Brick Pillar",
+    "score": 79.04,
+    "n_faces": 762,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-003/9fb932141ba94f2db65ca63690255714.glb",
+    "thumbnail": "construction_sim/assets/review/brick/01_9fb93214.png"
+  },
+  {
+    "rank": 5,
+    "uid": "a61ea99ff8da40c8998741afb8a57a84",
+    "name": "Red Brick Pile Rubble Debris",
+    "score": 78.85,
+    "n_faces": 4822,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-027/a61ea99ff8da40c8998741afb8a57a84.glb",
+    "thumbnail": "construction_sim/assets/review/brick/02_a61ea99f.png"
+  },
+  {
+    "rank": 6,
+    "uid": "3354476a318444a88d29eb0105f69289",
+    "name": "Weathered Brick (Photoscanned) - High Poly",
+    "score": 4.54,
+    "n_faces": 95212,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-062/3354476a318444a88d29eb0105f69289.glb",
+    "thumbnail": "construction_sim/assets/review/brick/04_3354476a.png"
+  }
+]

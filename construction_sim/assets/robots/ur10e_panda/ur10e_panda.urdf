@@ -1,0 +1,425 @@
+<?xml version="1.0"?>
+<robot name="ur10e_panda">
+
+  <!--
+    UR10e arm (6-DOF) + Panda gripper (2-DOF fingers).
+    Kinematics derived from the ManiSkill UR10e MJCF model.
+    All mesh filenames use absolute paths.
+
+    Joint frame convention (from MJCF body positions / quaternions):
+      shoulder_pan   : Z axis,  origin at z=0.181 above base
+      shoulder_lift  : Y axis,  origin at y=0.176 from shoulder, 90deg Y rotation
+      elbow          : Y axis,  origin at (0, -0.137, 0.613) from upper_arm
+      wrist_1        : Y axis,  origin at z=0.571 from forearm,  90deg Y rotation
+      wrist_2        : Z axis,  origin at y=0.135 from wrist_1
+      wrist_3        : Y axis,  origin at z=0.12  from wrist_2
+    Panda hand attached at attachment site (0, 0.1, 0) in wrist_3 frame.
+    rpy="-1.5708 0 0" orients panda_hand Z along -world_Z (downward at home pose).
+  -->
+
+  <!-- ============================================================ -->
+  <!-- UR10e arm                                                     -->
+  <!-- ============================================================ -->
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/base_0.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/base_1.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.15 0.15 0.06"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="4.0"/>
+      <inertia ixx="0.006106" ixy="0" ixz="0" iyy="0.006106" iyz="0" izz="0.011250"/>
+    </inertial>
+  </link>
+
+  <joint name="shoulder_pan_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="shoulder_link"/>
+    <origin xyz="0 0 0.181" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="330" lower="-6.2831" upper="6.2831" velocity="2.0944"/>
+    <dynamics damping="0.5" friction="0"/>
+  </joint>
+
+  <link name="shoulder_link">
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/shoulder_0.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/shoulder_1.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/shoulder_2.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.04" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.078" length="0.12"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="7.778"/>
+      <inertia ixx="0.031474" ixy="0" ixz="0" iyy="0.031474" iyz="0" izz="0.021876"/>
+    </inertial>
+  </link>
+
+  <!-- 90 deg Y in origin = upper_arm frame rotated 90 deg around Y from shoulder frame -->
+  <joint name="shoulder_lift_joint" type="revolute">
+    <parent link="shoulder_link"/>
+    <child link="upper_arm_link"/>
+    <origin xyz="0 0.176 0" rpy="0 1.5707963 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="330" lower="-6.2831" upper="6.2831" velocity="2.0944"/>
+    <dynamics damping="0.5" friction="0"/>
+  </joint>
+
+  <link name="upper_arm_link">
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/upperarm_0.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/upperarm_1.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/upperarm_2.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/upperarm_3.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.05 0" rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder radius="0.078" length="0.16"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.3" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.060" length="0.60"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.3065" rpy="0 0 0"/>
+      <mass value="12.93"/>
+      <inertia ixx="0.423074" ixy="0" ixz="0" iyy="0.423074" iyz="0" izz="0.036366"/>
+    </inertial>
+  </link>
+
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0 -0.137 0.613" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="150" lower="-3.1415" upper="3.1415" velocity="2.0944"/>
+    <dynamics damping="0.5" friction="0"/>
+  </joint>
+
+  <link name="forearm_link">
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/forearm_0.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/forearm_1.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/forearm_2.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/forearm_3.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.08 0" rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder radius="0.058" length="0.13"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.29" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.043" length="0.56"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.2855" rpy="0 0 0"/>
+      <mass value="3.87"/>
+      <inertia ixx="0.110590" ixy="0" ixz="0" iyy="0.110590" iyz="0" izz="0.010884"/>
+    </inertial>
+  </link>
+
+  <!-- 90 deg Y in origin = wrist_1 frame rotated 90 deg around Y from forearm frame -->
+  <joint name="wrist_1_joint" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="wrist_1_link"/>
+    <origin xyz="0 0 0.571" rpy="0 1.5707963 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="56" lower="-6.2831" upper="6.2831" velocity="3.1415"/>
+    <dynamics damping="0.1" friction="0"/>
+  </joint>
+
+  <link name="wrist_1_link">
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/wrist1_0.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/wrist1_1.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/wrist1_2.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06 0" rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder radius="0.050" length="0.14"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0.135 0" rpy="0 0 0"/>
+      <mass value="1.96"/>
+      <inertia ixx="0.005513" ixy="0" ixz="0" iyy="0.005108" iyz="0" izz="0.005108"/>
+    </inertial>
+  </link>
+
+  <joint name="wrist_2_joint" type="revolute">
+    <parent link="wrist_1_link"/>
+    <child link="wrist_2_link"/>
+    <origin xyz="0 0.135 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="56" lower="-6.2831" upper="6.2831" velocity="3.1415"/>
+    <dynamics damping="0.1" friction="0"/>
+  </joint>
+
+  <link name="wrist_2_link">
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/wrist2_0.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/wrist2_1.obj"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/wrist2_2.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.13"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.028 0.12" rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.086"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.12" rpy="0 0 0"/>
+      <mass value="1.96"/>
+      <inertia ixx="0.005513" ixy="0" ixz="0" iyy="0.005108" iyz="0" izz="0.005108"/>
+    </inertial>
+  </link>
+
+  <joint name="wrist_3_joint" type="revolute">
+    <parent link="wrist_2_link"/>
+    <child link="wrist_3_link"/>
+    <origin xyz="0 0 0.12" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="56" lower="-6.2831" upper="6.2831" velocity="3.1415"/>
+    <dynamics damping="0.1" friction="0"/>
+  </joint>
+
+  <link name="wrist_3_link">
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/.maniskill/data/robots/ur10e/assets/wrist3.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.097 0" rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder radius="0.046" length="0.04"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0.092 0" rpy="0 0 0"/>
+      <mass value="0.202"/>
+      <inertia ixx="0.000205" ixy="0" ixz="0" iyy="0.000144" iyz="0" izz="0.000144"/>
+    </inertial>
+  </link>
+
+  <!-- ============================================================ -->
+  <!-- Panda gripper (hand + fingers)                               -->
+  <!-- Attached at the MJCF attachment_site: (0, 0.1, 0) in        -->
+  <!-- wrist_3 frame.  rpy="-1.5708 0 0" makes panda_hand Z        -->
+  <!-- point in the -world_Z direction (downward) at home pose.    -->
+  <!-- ============================================================ -->
+
+  <joint name="panda_hand_attach" type="fixed">
+    <parent link="wrist_3_link"/>
+    <child link="panda_hand"/>
+    <origin xyz="0 0.1 0" rpy="-1.5708 0 0"/>
+  </joint>
+
+  <link name="panda_hand">
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/Desktop/Benchmark_maniskill/construction_sim/venv/lib/python3.12/site-packages/mani_skill/assets/robots/panda/franka_description/meshes/visual/hand.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="/home/shyam/Desktop/Benchmark_maniskill/construction_sim/venv/lib/python3.12/site-packages/mani_skill/assets/robots/panda/franka_description/meshes/collision/hand.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.01 0 0.03"/>
+      <mass value="0.73"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.0025" iyz="0" izz="0.0017"/>
+    </inertial>
+  </link>
+
+  <link name="panda_hand_tcp"/>
+  <joint name="panda_hand_tcp_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.1034"/>
+    <parent link="panda_hand"/>
+    <child link="panda_hand_tcp"/>
+  </joint>
+
+  <link name="panda_leftfinger">
+    <visual>
+      <geometry>
+        <mesh filename="/home/shyam/Desktop/Benchmark_maniskill/construction_sim/venv/lib/python3.12/site-packages/mani_skill/assets/robots/panda/franka_description/meshes/visual/finger.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 18.5e-3 11e-3"/>
+      <geometry><box size="22e-3 15e-3 20e-3"/></geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 6.8e-3 2.2e-3"/>
+      <geometry><box size="22e-3 8.8e-3 3.8e-3"/></geometry>
+    </collision>
+    <collision>
+      <origin rpy="0.5235987755982988 0 0" xyz="0 15.9e-3 28.35e-3"/>
+      <geometry><box size="17.5e-3 7e-3 23.5e-3"/></geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 7.58e-3 45.25e-3"/>
+      <geometry><box size="17.5e-3 15.2e-3 18.5e-3"/></geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="2.375e-06" ixy="0" ixz="0" iyy="2.375e-06" iyz="0" izz="7.5e-07"/>
+    </inertial>
+  </link>
+
+  <link name="panda_rightfinger">
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="/home/shyam/Desktop/Benchmark_maniskill/construction_sim/venv/lib/python3.12/site-packages/mani_skill/assets/robots/panda/franka_description/meshes/visual/finger.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -18.5e-3 11e-3"/>
+      <geometry><box size="22e-3 15e-3 20e-3"/></geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -6.8e-3 2.2e-3"/>
+      <geometry><box size="22e-3 8.8e-3 3.8e-3"/></geometry>
+    </collision>
+    <collision>
+      <origin rpy="-0.5235987755982988 0 0" xyz="0 -15.9e-3 28.35e-3"/>
+      <geometry><box size="17.5e-3 7e-3 23.5e-3"/></geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -7.58e-3 45.25e-3"/>
+      <geometry><box size="17.5e-3 15.2e-3 18.5e-3"/></geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="2.375e-06" ixy="0" ixz="0" iyy="2.375e-06" iyz="0" izz="7.5e-07"/>
+    </inertial>
+  </link>
+
+  <joint name="panda_finger_joint1" type="prismatic">
+    <parent link="panda_hand"/>
+    <child link="panda_leftfinger"/>
+    <origin rpy="0 0 0" xyz="0 0 0.0584"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0.0" upper="0.04" velocity="0.2"/>
+    <dynamics damping="0.3"/>
+  </joint>
+
+  <joint name="panda_finger_joint2" type="prismatic">
+    <parent link="panda_hand"/>
+    <child link="panda_rightfinger"/>
+    <origin rpy="0 0 0" xyz="0 0 0.0584"/>
+    <axis xyz="0 -1 0"/>
+    <limit effort="100" lower="0.0" upper="0.04" velocity="0.2"/>
+    <mimic joint="panda_finger_joint1"/>
+    <dynamics damping="0.3"/>
+  </joint>
+
+  <link name="panda_leftfinger_pad"/>
+  <joint name="panda_leftfinger_pad_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.0455"/>
+    <parent link="panda_leftfinger"/>
+    <child link="panda_leftfinger_pad"/>
+  </joint>
+
+  <link name="panda_rightfinger_pad"/>
+  <joint name="panda_rightfinger_pad_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.0455"/>
+    <parent link="panda_rightfinger"/>
+    <child link="panda_rightfinger_pad"/>
+  </joint>
+
+</robot>

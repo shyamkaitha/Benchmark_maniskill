@@ -1,0 +1,122 @@
+[
+  {
+    "rank": 1,
+    "uid": "4024806b072b4ad39df81e93e09e316f",
+    "name": "Low Detail Pipe Wrench",
+    "score": 95.05,
+    "n_faces": 944,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-084/4024806b072b4ad39df81e93e09e316f.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/10_4024806b.png"
+  },
+  {
+    "rank": 2,
+    "uid": "88e1ab84b33e4a98b69c1c51c24d751a",
+    "name": "Metal Pipe",
+    "score": 94.92,
+    "n_faces": 1672,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-071/88e1ab84b33e4a98b69c1c51c24d751a.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/05_88e1ab84.png"
+  },
+  {
+    "rank": 3,
+    "uid": "01cfe7efdf194a73ab1031148b21bccc",
+    "name": "Metal Pipe",
+    "score": 92.43,
+    "n_faces": 2684,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-122/01cfe7efdf194a73ab1031148b21bccc.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/08_01cfe7ef.png"
+  },
+  {
+    "rank": 4,
+    "uid": "7529dd7b006f43c89c6cc44326bc96d0",
+    "name": "Metal Pipe Holder Frame",
+    "score": 89.29,
+    "n_faces": 52,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-101/7529dd7b006f43c89c6cc44326bc96d0.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/07_7529dd7b.png"
+  },
+  {
+    "rank": 5,
+    "uid": "53ab2422c9a64cb78a54ffe868a67d51",
+    "name": "Metal pipe from Poly by Google",
+    "score": 81.59,
+    "n_faces": 1868,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-015/53ab2422c9a64cb78a54ffe868a67d51.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/02_53ab2422.png"
+  },
+  {
+    "rank": 6,
+    "uid": "58a15b30763b47fcb31487dd8733ab06",
+    "name": "Construction Pipes Asset By Lda",
+    "score": 78.26,
+    "n_faces": 12600,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-084/58a15b30763b47fcb31487dd8733ab06.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/09_58a15b30.png"
+  },
+  {
+    "rank": 7,
+    "uid": "e62f62684b614e38998b890a974e1820",
+    "name": "Chimney Metal Pipe",
+    "score": 76.53,
+    "n_faces": 6808,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-089/e62f62684b614e38998b890a974e1820.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/06_e62f6268.png"
+  },
+  {
+    "rank": 8,
+    "uid": "099147dc3ecf47a9965036d3e6a97e52",
+    "name": "Industrial Pipe Lamp",
+    "score": 64.65,
+    "n_faces": 13014,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-029/099147dc3ecf47a9965036d3e6a97e52.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/12_099147dc.png"
+  },
+  {
+    "rank": 9,
+    "uid": "0228adbe91a94b6894e570b26c0dd040",
+    "name": "Chimney Metal Pipe",
+    "score": 63.09,
+    "n_faces": 6808,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-000/0228adbe91a94b6894e570b26c0dd040.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/01_0228adbe.png"
+  },
+  {
+    "rank": 10,
+    "uid": "08390acccfd84752bd8ec83b8ca07430",
+    "name": "Industrial Pipe",
+    "score": 58.95,
+    "n_faces": 2334,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-013/08390acccfd84752bd8ec83b8ca07430.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/11_08390acc.png"
+  },
+  {
+    "rank": 11,
+    "uid": "4223cf4cde0c4492a12ef1c44509b847",
+    "name": "Metal Pipes Atlas",
+    "score": 58.48,
+    "n_faces": 6768,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-040/4223cf4cde0c4492a12ef1c44509b847.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/03_4223cf4c.png"
+  },
+  {
+    "rank": 12,
+    "uid": "075fbea1a43444aba075edf135a901ae",
+    "name": "Chinese Metal Pipe",
+    "score": 30.61,
+    "n_faces": 63662,
+    "watertight": false,
+    "glb_path": "/home/shyam/.objaverse/hf-objaverse-v1/glbs/000-058/075fbea1a43444aba075edf135a901ae.glb",
+    "thumbnail": "construction_sim/assets/review/pipe/04_075fbea1.png"
+  }
+]
