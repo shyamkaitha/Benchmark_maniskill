@@ -11,7 +11,7 @@ __pycache__/
 # Datasets and model weights (large binary files — regenerate via scripts)
 *.pkl
 *.npz
-model_weights
+model_weights*
 
 # Claude Code local settings
 .claude/
